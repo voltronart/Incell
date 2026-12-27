@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: incell
+      POSTGRES_DB: incell
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?crie o arquivo .env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U incell"]
+      interval: 3s
+      retries: 10
+  backend:
+    build: ./backend
+    environment:
+      PGHOST: db
+      PGUSER: incell
+      PGDATABASE: incell
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [./backend/src:/app/src]
+    depends_on:
+      db: { condition: service_healthy }
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:5173:5173"]
+    volumes: [./frontend/src:/app/src]
+    depends_on: [backend]
+volumes:
+  dbdata:
