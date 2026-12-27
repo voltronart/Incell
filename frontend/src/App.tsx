@@ -1,20 +1,19 @@
-
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
+import Intro from './components/Intro';
+import Home from './pages/Home';
+import './styles/global.css';
 
 export default function App() {
-  const [status, setStatus] = useState('verificando...');
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((r) => r.json())
-      .then((d: { api: string; banco: string }) => setStatus(`API: ${d.api} | Banco: ${d.banco}`))
-      .catch(() => setStatus('API indisponível'));
-  }, []);
+  const site = useRef<HTMLDivElement>(null);
+  const [vez, setVez] = useState(0);
 
   return (
-    <main>
-      <h1>Incell</h1>
-      <p role="status">{status}</p>
-    </main>
+    <>
+      <div id="site" ref={site}>
+        <Home onReverIntro={() => { site.current?.scrollTo({ top: 0, behavior: 'instant' }); setVez(vez + 1); }} />
+      </div>
+      {/* depois do #site: o ref precisa existir quando a intro iniciar */}
+      <Intro key={vez} site={site} />
+    </>
   );
 }
