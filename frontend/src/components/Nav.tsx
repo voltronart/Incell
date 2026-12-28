@@ -1,3 +1,5 @@
+import { LinkCarrinho } from './BotaoCarrinho';
+
 export default function Nav() {
   return (
     <nav aria-label="Principal">
@@ -6,6 +8,7 @@ export default function Nav() {
       <a href="#categorias">Categorias</a>
       <a href="#vantagens">Vantagens</a>
       <a href="#novidades">Novidades</a>
+      <LinkCarrinho />
     </nav>
   );
 }

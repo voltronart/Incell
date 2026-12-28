@@ -1,6 +1,6 @@
 import Footer from '../components/Footer';
 import Nav from '../components/Nav';
-import ProductCard from '../components/ProductCard';
+import Vitrine from '../components/Vitrine';
 
 const blocos = (itens: string[]) => (
   <div className="grade">{itens.map((i) => <div className="card" key={i}>{i}</div>)}</div>
@@ -19,10 +19,7 @@ export default function Home({ onReverIntro }: { onReverIntro: () => void }) {
         <div className="aparelho entra" aria-hidden="true" />
       </header>
       <main>
-        <section id="destaques">
-          <h2>Destaques</h2>
-          <div className="grade">{['A', 'B', 'C', 'D'].map((m) => <ProductCard nome={`Modelo ${m}`} key={m} />)}</div>
-        </section>
+        <Vitrine />
         <section id="categorias"><h2>Categorias</h2>{blocos(['Lançamentos', 'Ofertas', 'Acessórios'])}</section>
         <section id="vantagens"><h2>Por que comprar na Incell</h2>{blocos(['Entrega (defina o prazo)', 'Garantia (defina as condições)', 'Pagamento (defina as formas)'])}</section>
         <section id="novidades" className="faixa">

@@ -12,3 +12,8 @@ export async function buscar(id: number) {
   const r = await db.query('SELECT * FROM produtos WHERE id = $1', [id]);
   return r.rows[0];
 }
+
+export async function buscarVarios(ids: number[]) {
+  const r = await db.query('SELECT * FROM produtos WHERE id = ANY($1::int[])', [ids]);
+  return r.rows;
+}

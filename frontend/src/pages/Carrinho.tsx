@@ -1,0 +1,70 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useCarrinho } from '../context/carrinho';
+import { preco } from '../services/api';
+
+type Linha = { id: number; nome: string; preco_centavos: number; estoque: number; quantidade: number; subtotal_centavos: number };
+type Resumo = { itens: Linha[]; total_centavos: number };
+
+export default function Carrinho() {
+  const { itens, definir } = useCarrinho();
+  const [resumo, setResumo] = useState<Resumo & { pedido: string }>();
+  const [falha, setFalha] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
+  const pedido = JSON.stringify({ itens });
+
+  useEffect(() => { document.getElementById('site')?.scrollTo({ top: 0, behavior: 'instant' }); }, []);
+
+  useEffect(() => {
+    const controle = new AbortController();
+    setFalha(false);
+    fetch('/api/carrinho', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: pedido, signal: controle.signal })
+      .then(async (r) => {
+        if (!r.ok) throw new Error();
+        setResumo({ ...((await r.json()) as Resumo), pedido });
+      })
+      .catch(() => { if (!controle.signal.aborted) setFalha(true); });
+    return () => controle.abort();
+  }, [pedido, tentativa]);
+
+  // Remove do carrinho o que não existe mais no banco
+  useEffect(() => {
+    if (resumo?.pedido !== pedido) return;
+    itens.filter((i) => !resumo.itens.some((l) => l.id === i.id)).forEach((i) => definir(i.id, 0));
+  }, [resumo]);
+
+  return (
+    <main>
+      <nav><Link className="logo" to="/">Incell</Link><Link to="/">Voltar à loja</Link></nav>
+      <section>
+        <h1>Seu carrinho</h1>
+        {itens.length === 0 ? (
+          <p>Seu carrinho está vazio.</p>
+        ) : falha ? (
+          <p role="alert">Não foi possível calcular o carrinho. <button className="acao" onClick={() => setTentativa(tentativa + 1)}>Tentar de novo</button></p>
+        ) : resumo?.pedido !== pedido ? (
+          <p role="status">Calculando...</p>
+        ) : (
+          <>
+            <ul className="linhas">
+              {resumo.itens.map((l) => (
+                <li key={l.id}>
+                  <strong>{l.nome}</strong>
+                  <span>{preco(l.preco_centavos)}</span>
+                  <span className="qtd">
+                    <button aria-label={`Diminuir ${l.nome}`} disabled={l.quantidade <= 1} onClick={() => definir(l.id, l.quantidade - 1)}>−</button>
+                    {l.quantidade}
+                    <button aria-label={`Aumentar ${l.nome}`} disabled={l.quantidade >= Math.min(l.estoque, 99)} onClick={() => definir(l.id, l.quantidade + 1)}>+</button>
+                  </span>
+                  <span>{l.estoque === 0 ? 'Esgotado' : preco(l.subtotal_centavos)}</span>
+                  <button className="remover" onClick={() => definir(l.id, 0)}>Remover</button>
+                </li>
+              ))}
+            </ul>
+            <h2>Total: {preco(resumo.total_centavos)}</h2>
+          </>
+        )}
+      </section>
+    </main>
+  );
+}

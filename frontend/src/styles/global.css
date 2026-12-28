@@ -31,3 +31,21 @@ section{padding:48px 6vw;scroll-margin-top:80px}
 .faixa{background:var(--noite);color:#fff}
 input{font:inherit;padding:12px 20px;border-radius:99px;border:0;margin-right:8px;width:min(320px,100%)}
 footer{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:40px 6vw;border-top:1px solid var(--card)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filtros button{font:inherit;background:none;color:inherit;border:1px solid var(--azul);border-radius:99px;padding:8px 16px;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--azul);color:#fff}
+a.logo{color:inherit}
+.detalhe{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.detalhe .aparelho{margin:0}
+.detalhe p{margin-bottom:12px}
+.acao:disabled{opacity:.5;cursor:default;transform:none}
+.card a:not(.acao){color:inherit}
+.linhas{list-style:none;margin:24px 0}
+.linhas li{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding:16px 0;border-bottom:1px solid var(--card)}
+.qtd{display:flex;gap:12px;align-items:center}
+.qtd button{width:32px;height:32px;border-radius:50%;border:1px solid var(--azul);background:none;color:inherit;cursor:pointer}
+.qtd button:disabled{opacity:.4}
+.remover{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+.admin form{display:grid;gap:12px;max-width:420px;justify-items:start}
+.admin label{display:grid;gap:4px;width:100%}
+.admin input,.admin select,.admin textarea{font:inherit;width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--azul);background:var(--fundo);color:var(--texto)}
