@@ -2,11 +2,13 @@
   "name": "incell-backend",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "check": "tsc --noEmit",
-    "criar-admin": "tsx src/scripts/criar-admin.ts"
-  },
+"scripts": {
+  "dev": "tsx watch src/server.ts",
+  "check": "tsc --noEmit",
+  "build": "tsc && node -e \"const fs = require('node:fs'); fs.cpSync('src/db/migrations', 'dist/db/migrations', { recursive: true })\"",
+  "start": "node dist/server.js",
+  "criar-admin": "tsx src/scripts/criar-admin.ts"
+},
   "dependencies": {
     "express": "^4.22.3",
     "pg": "^8.23.1",

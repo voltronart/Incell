@@ -1,5 +1,15 @@
 import { app } from './app.js';
 import { migrar } from './db/migrate.js';
 
-await migrar();
-app.listen(3000, () => console.log('API na porta 3000'));
+const PORTA = Number(process.env.PORT) || 3000;
+
+try {
+  await migrar();
+
+  app.listen(PORTA, () => {
+    console.log(`[INCELL] API iniciada na porta ${PORTA}`);
+  });
+} catch (erro) {
+  console.error('[INCELL] Erro ao iniciar a aplicação:', erro);
+  process.exit(1);
+}
