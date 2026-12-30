@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { marcas } from '../data/marcas';
 import { preco, type Produto } from '../services/api';
 
 const enviar = (url: string, method: string, corpo?: unknown) =>
@@ -76,7 +77,10 @@ export default function Admin() {
             <h2>{editando ? `Editando: ${editando.nome}` : 'Novo produto'}</h2>
             <form key={`${editando?.id}-${versao}`} onSubmit={(e) => salvar(e).catch(falhou)}>
               <label>Nome<input name="nome" required maxLength={120} defaultValue={editando?.nome} /></label>
-              <label>Marca<input name="marca" required maxLength={60} defaultValue={editando?.marca} /></label>
+              <label>Marca<select name="marca" required defaultValue={editando?.marca ?? ''}>
+                <option value="" disabled>Escolha</option>
+                {[...new Set([...marcas, ...(produtos?.map((p) => p.marca) ?? []), 'Outra'])].map((m) => <option key={m}>{m}</option>)}
+              </select></label>
               <label>Categoria<select name="categoria" defaultValue={editando?.categoria ?? 'celular'}><option value="celular">Celular</option><option value="acessorio">Acessório</option></select></label>
               <label>Preço (R$)<input name="preco" required inputMode="decimal" defaultValue={editando ? (editando.preco_centavos / 100).toFixed(2).replace('.', ',') : ''} /></label>
               <label>Estoque<input name="estoque" type="number" min="0" step="1" required defaultValue={editando?.estoque ?? 0} /></label>

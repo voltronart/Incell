@@ -1,34 +1,30 @@
-import Footer from '../components/Footer';
-import Nav from '../components/Nav';
+import { useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Footer } from '../components/site/footer';
+import { Intro } from '../components/site/intro';
+import { Oficina } from '../components/site/oficina';
+import { Topo } from '../components/site/topo';
 import Vitrine from '../components/Vitrine';
 
-const blocos = (itens: string[]) => (
-  <div className="grade">{itens.map((i) => <div className="card" key={i}>{i}</div>)}</div>
-);
+gsap.registerPlugin(ScrollTrigger);
+let introVista = false; // não repete ao voltar de outra página
 
-export default function Home({ onReverIntro }: { onReverIntro: () => void }) {
+export default function Home() {
+  const [intro, setIntro] = useState(!introVista);
+  const [vivo, setVivo] = useState(introVista);
+
   return (
     <>
-      <Nav />
-      <header>
-        <div className="entra">
-          <h1>Seu próximo celular está aqui.</h1>
-          <p>Espaço para o texto da sua campanha principal.</p>
-          <a className="acao" href="#destaques">Ver celulares</a>
-        </div>
-        <div className="aparelho entra" aria-hidden="true" />
-      </header>
-      <main>
-        <Vitrine />
-        <section id="categorias"><h2>Categorias</h2>{blocos(['Lançamentos', 'Ofertas', 'Acessórios'])}</section>
-        <section id="vantagens"><h2>Por que comprar na Incell</h2>{blocos(['Entrega (defina o prazo)', 'Garantia (defina as condições)', 'Pagamento (defina as formas)'])}</section>
-        <section id="novidades" className="faixa">
-          <h2>Receba as ofertas</h2>
-          <input type="email" placeholder="Seu e-mail" aria-label="Seu e-mail" />
-          <button className="acao">Cadastrar</button>
-        </section>
-      </main>
-      <Footer onReverIntro={onReverIntro} />
+      {intro && <Intro onLive={() => setVivo(true)} onGone={() => { introVista = true; setIntro(false); setVivo(true); }} />}
+      <div className={vivo ? 'is-live' : undefined}>
+        <Topo vivo={vivo} />
+        <main className="home-main">
+          <Vitrine />
+          <Oficina />
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }

@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { WHATSAPP } from '../config';
 import { useCarrinho } from '../context/carrinho';
 import { preco } from '../services/api';
 
 type Linha = { id: number; nome: string; preco_centavos: number; estoque: number; quantidade: number; subtotal_centavos: number };
 type Resumo = { itens: Linha[]; total_centavos: number };
+
+function linkWhatsApp({ itens, total_centavos }: Resumo) {
+  const linhas = itens.filter((l) => l.quantidade > 0).map((l) => `${l.quantidade}x ${l.nome}: ${preco(l.subtotal_centavos)}`);
+  const texto = ['Olá! Quero fechar este pedido na Incell:', ...linhas, `Total: ${preco(total_centavos)}`].join('\n');
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+}
 
 export default function Carrinho() {
   const { itens, definir } = useCarrinho();
@@ -62,6 +69,14 @@ export default function Carrinho() {
               ))}
             </ul>
             <h2>Total: {preco(resumo.total_centavos)}</h2>
+            {resumo.total_centavos === 0 ? null : WHATSAPP ? (
+              <>
+                <a className="acao" href={linkWhatsApp(resumo)} target="_blank" rel="noopener noreferrer">Finalizar pelo WhatsApp</a>
+                <p><small>Preço e disponibilidade são confirmados pela loja no atendimento.</small></p>
+              </>
+            ) : (
+              <p role="alert">WhatsApp da loja ainda não configurado.</p>
+            )}
           </>
         )}
       </section>
