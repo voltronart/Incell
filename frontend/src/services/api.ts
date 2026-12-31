@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-
+import { urlApi } from './configuracao';
 export type Produto = {
   id: number; nome: string; marca: string; categoria: 'celular' | 'acessorio';
   descricao: string; preco_centavos: number; estoque: number;
@@ -18,7 +18,7 @@ export function useApi<T>(url: string) {
   useEffect(() => {
     const controle = new AbortController();
     setEstado({ url });
-    fetch(url, { signal: controle.signal })
+    fetch(urlApi(url), { signal: controle.signal })
       .then(async (r) => {
         if (!r.ok) return setEstado({ url, erro: r.status });
         setEstado({ url, dados: (await r.json()) as T });

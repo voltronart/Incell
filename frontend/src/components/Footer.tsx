@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-
+import { urlApi } from '../services/configuracao';
 export default function Footer({ onReverIntro }: { onReverIntro: () => void }) {
   const [status, setStatus] = useState('verificando...');
 
   useEffect(() => {
-    fetch('/api/health')
+    fetch(urlApi('/api/health'))
       .then((r) => r.json())
       .then((d: { api: string; banco: string }) => setStatus(`API: ${d.api} | Banco: ${d.banco}`))
       .catch(() => setStatus('API indisponível'));

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { WHATSAPP } from '../config';
 import { useCarrinho } from '../context/carrinho';
 import { preco } from '../services/api';
-
+import { urlApi } from '../services/configuracao';
 type Linha = { id: number; nome: string; preco_centavos: number; estoque: number; quantidade: number; subtotal_centavos: number };
 type Resumo = { itens: Linha[]; total_centavos: number };
 
@@ -25,7 +25,7 @@ export default function Carrinho() {
   useEffect(() => {
     const controle = new AbortController();
     setFalha(false);
-    fetch('/api/carrinho', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: pedido, signal: controle.signal })
+    fetch(urlApi('/api/carrinho'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: pedido, signal: controle.signal })
       .then(async (r) => {
         if (!r.ok) throw new Error();
         setResumo({ ...((await r.json()) as Resumo), pedido });
