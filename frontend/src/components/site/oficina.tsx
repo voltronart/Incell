@@ -32,7 +32,7 @@ export function Oficina() {
           Quando a tela apaga, a bancada está do lado.
         </h2>
         <p className="mt-4 text-muted">
-          Acompanhe um reparo por dentro. Na loja, peça e prazo são ditos antes de abrir o aparelho.
+          Acompanhe um reparo por dentro. Na loja, peça e prazo  são ditos antes de abrir o aparelho.
         </p>
       </div>
 
